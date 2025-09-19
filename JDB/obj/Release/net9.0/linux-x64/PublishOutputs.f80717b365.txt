@@ -1,0 +1,5 @@
+/home/sam/Documents/Code/JDB/bin/Release/net9.0/linux-x64/publish/JDB.pdb
+/home/sam/Documents/Code/JDB/bin/Release/net9.0/linux-x64/publish/data/Jokes.json
+/home/sam/Documents/Code/JDB/bin/Release/net9.0/linux-x64/publish/libHarfBuzzSharp.so
+/home/sam/Documents/Code/JDB/bin/Release/net9.0/linux-x64/publish/libSkiaSharp.so
+/home/sam/Documents/Code/JDB/bin/Release/net9.0/linux-x64/publish/JDB

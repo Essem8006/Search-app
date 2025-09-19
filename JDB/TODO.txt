@@ -1,0 +1,6 @@
+To publish your Avalonia app:
+dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true
+This generates a standalone binary in:
+bin/Release/net8.0/linux-x64/publish/
+
+WHy do I have JDB.sln

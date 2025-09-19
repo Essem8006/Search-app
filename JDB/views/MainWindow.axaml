@@ -1,0 +1,45 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:JDB.viewmodels"
+    xmlns:models="using:JDB.models"
+    xmlns:local="using:JDB"
+    xmlns:conv="using:JDB.converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="JDB.views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    x:CompileBindings="True"
+    Icon="/assets/icon.ico"
+    Title="Jokes"
+    Width="400" Height="600">
+
+    <Window.Resources>
+        <conv:CategoryToColorConverter x:Key="CategoryToColorConverter" />
+    </Window.Resources>
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel Margin="10">
+        <TextBox Watermark="{Binding Greeting}" Text="{Binding SearchText}" Margin="0 5" DockPanel.Dock="Top"  />
+        <Border Grid.Row="1" Grid.Column="1" Margin="10" Padding="10" BorderBrush="Gray" BorderThickness="1" DockPanel.Dock="Bottom">
+            <StackPanel>
+                <TextBlock Text="{Binding SelectedJoke.Category}" Foreground="{Binding SelectedJoke.Category, Converter={StaticResource CategoryToColorConverter}}" FontWeight="Bold" FontSize="18"/>
+                <TextBlock Text="{Binding SelectedJoke.Title}" TextWrapping="Wrap" Margin="0,5"/>
+                <TextBlock Text="{Binding SelectedJoke.Content}" FontStyle="Italic" />
+            </StackPanel>
+        </Border>
+        <ListBox ItemsSource="{Binding Jokes}" SelectedItem="{Binding SelectedJoke}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Joke">
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Category}" FontStyle="Italic" Foreground="{Binding Category, Converter={StaticResource CategoryToColorConverter}}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>
